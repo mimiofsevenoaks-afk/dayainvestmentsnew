@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<!--
+  Daya Investments Limited - homepage (prototype)
+  NOT FOR PUBLIC RELEASE until the wording has been approved by an FCA-authorised person.
+  Before launch:
+    1. Replace the dummy details (FCA number, company number, ICO number, approver, advisers).
+    2. The form uses Netlify Forms (form name "enquiry"). Each submission is emailed
+       to mimiofsevenoaks@gmail.com with the subject "<name>+<topic>" (topic defaults to "Investments").
+    3. Remove the prototype banner and the "robots" and "googlebot" meta tags,
+       so search engines can list the site.
+  While testing: host behind a password, keep the robots meta tags in place, and
+  do not add a robots.txt "Disallow" rule (it stops search engines reading the
+  noindex tags above).
+-->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<title>Daya Investments | Financial advice in Northampton</title>
+<meta name="description" content="Daya Investments Limited: financial advice on retirement, pensions, investments, inheritance tax, mortgages and insurance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&amp;display=swap">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#5b3fa0}a:hover{color:#432c7a}
+.ph{background:#fff1c2;color:#5c4300;padding:0 4px;border-radius:3px;font-weight:600}
+input,select{font:inherit;font-size:16px}
+input:focus,select:focus,a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #8a6ad6;outline-offset:2px}
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+.mbar{display:none}
+@media (max-width:640px){
+.hdr-actions{display:none!important}
+.mainnav{gap:0 18px!important;font-size:15px}
+.hero{padding:32px 0 44px!important}
+.sec{padding:52px 0!important}
+.formcard{padding:20px!important}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.foot{padding-bottom:110px!important}
+.mbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#ffffff;padding:10px 14px;box-shadow:0 -6px 20px rgba(42,29,74,.15)}
+}
+</style>
+<style>
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sim-note{background:#fff;border:1px solid #e2d9f3;border-left-width:1px;border-radius:10px;padding:14px 16px;font-size:15px;color:#3d3657;margin-bottom:20px}
+.sim-box{background:#fff;border:1px solid #e2d9f3;border-radius:14px;box-shadow:0 12px 32px rgba(59,42,102,.10);overflow:hidden}
+.sim-head{display:flex;align-items:center;gap:12px;padding:14px 18px;background:#3b2a66;color:#fff;line-height:1.3}
+.sim-head small{color:#e6def7}
+.sim-dot{width:12px;height:12px;border-radius:50%;background:#cbb8f2;flex:0 0 12px}
+.sim-restart{margin-left:auto;background:transparent;border:1.5px solid #a893dc;color:#fff;border-radius:8px;padding:8px 12px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:40px}
+.sim-log{height:440px;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px;background:#fcfbff}
+.sim-msg{max-width:85%;padding:10px 14px;border-radius:14px;font-size:16px;line-height:1.5}
+.sim-bot{background:#f1ecfb;color:#2a1d4a;align-self:flex-start;border-bottom-left-radius:4px}
+.sim-user{background:#5b3fa0;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.sim-err{background:#fff1f0;color:#8a1c12;align-self:flex-start;border-radius:10px}
+.sim-msg small{display:block;color:#565070;font-size:14px;margin-top:4px}
+.sim-result{max-width:100%;width:100%;box-sizing:border-box}
+.sim-result h3{font-family:'Source Serif 4',Georgia,serif;font-size:20px;margin:0 0 8px;color:#2a1d4a}
+.sim-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.sim-stat{background:#fff;border:1px solid #e2d9f3;border-radius:10px;padding:10px 12px}
+.sim-stat b{display:block;font-size:22px;color:#3b2a66;font-family:'Source Serif 4',Georgia,serif}
+.sim-stat span{font-size:13px;color:#565070}
+.sim-chart{width:100%;height:auto;background:#fff;border:1px solid #e2d9f3;border-radius:10px;margin:8px 0}
+.sim-key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#565070}
+.sim-key i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.sim-small{font-size:13px;color:#565070}
+.sim-quick{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px}
+.sim-quick:not(:empty){padding:12px 18px 0}
+.sim-quick button{background:#fff;border:1.5px solid #8a73c4;color:#3b2a66;border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;min-height:44px}
+.sim-quick button.primary{background:#5b3fa0;border-color:#5b3fa0;color:#fff}
+.sim-input{display:flex;gap:10px;padding:14px 18px 18px}
+.sim-input input{flex:1;min-width:0;min-height:48px;padding:10px 14px;border:1.5px solid #b3a6d1;border-radius:8px}
+.sim-input button{min-height:48px;padding:0 20px;border:0;border-radius:8px;background:#5b3fa0;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.sim-input input:disabled,.sim-input button:disabled{opacity:.5;cursor:not-allowed}
+@media (max-width:640px){.sim-log{height:400px;padding:14px}.sim-msg{max-width:92%}}
+</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1b2624; font-size: 16px; line-height: 1.6; background: #ffffff">
+
+<div style="background: #fff1c2; color: #5c4300; font-size: 14px; text-align: center; padding: 8px 16px">Prototype website with DUMMY details for Educational /Illustrative purposes.</div>
+
+<header style="background: #3b2a66; color: #ffffff">
+<div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<a href="#top" style="color: #ffffff; text-decoration: none; display: flex; align-items: center; gap: 10px">
+<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="none" stroke="#cbb8f2" stroke-width="2"></circle><path d="M10 22c3-8 11-8 14 0" fill="none" stroke="#cbb8f2" stroke-width="2" stroke-linecap="round"></path><circle cx="17" cy="12" r="2.5" fill="#cbb8f2"></circle></svg>
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 700; letter-spacing: .01em">Daya Investments</span>
+</a>
+<nav class="mainnav" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px 24px; font-weight: 500">
+<a href="#services" style="color: #e6def7; text-decoration: none; padding: 10px 0">How we help</a>
+<a href="#how" style="color: #e6def7; text-decoration: none; padding: 10px 0">How it works</a>
+<a href="#about" style="color: #e6def7; text-decoration: none; padding: 10px 0">About us</a>
+<a href="#simulator" style="color: #e6def7; text-decoration: none; padding: 10px 0">Retirement simulator</a>
+<a href="#faq" style="color: #e6def7; text-decoration: none; padding: 10px 0">Questions</a>
+</nav>
+<div class="hdr-actions" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<a href="tel:+44783412345" style="color: #ffffff; text-decoration: none; font-weight: 600; padding: 10px 0">Call +44 783412345</a>
+<a href="#contact" style="background: #cbb8f2; color: #2a1d4a; text-decoration: none; font-weight: 700; padding: 12px 20px; border-radius: 8px; min-height: 44px; box-sizing: border-box">Book a free conversation</a>
+</div>
+</div>
+</header>
+
+<section id="top" class="hero" style="background: #f1ecfb; color: #2a1d4a; padding: 56px 0 72px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div style="flex: 1 1 480px; min-width: 0">
+<p style="margin: 0 0 12px; color: #5b3fa0; font-weight: 600; font-size: 14px; letter-spacing: .08em; text-transform: uppercase">Financial advice in Northampton and across the UK</p>
+<h1 style="font-family: 'Source Serif 4', Georgia, serif; font-size: clamp(36px, 5vw, 56px); line-height: 1.1; margin: 0 0 20px; color: #2a1d4a">Wealth Planning at every stage of life</h1>
+<p style="font-size: 19px; color: #4b4366; margin: 0 0 28px; max-width: 560px">From retirement and pensions to protecting your family and passing on your wealth, we get to know you first, then search the whole market for the right solutions.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px">
+<a href="#contact" style="background: #5b3fa0; color: #ffffff; text-decoration: none; font-weight: 700; padding: 15px 26px; border-radius: 8px">Book your free first conversation</a>
+<a href="#simulator" style="color: #2a1d4a; text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 8px; border: 2px solid #8a73c4">Try our retirement simulator</a>
+</div>
+<div class="stats" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; border-top: 1px solid #d6cbef; padding-top: 24px; max-width: 600px">
+<div><div style="font-weight: 700; color: #2a1d4a">FCA regulated</div><div style="font-size: 14px; color: #5d5577">Firm Reference Number 12345</div></div>
+<div><div style="font-weight: 700; color: #2a1d4a">Whole of market</div><div style="font-size: 14px; color: #5d5577">We're not tied to any provider</div></div>
+<div><div style="font-weight: 700; color: #2a1d4a">Local advisers</div><div style="font-size: 14px; color: #5d5577">Based in Northampton</div></div>
+</div>
+</div>
+
+<div id="contact" class="formcard" style="flex: 1 1 360px; max-width: 460px; background: #ffffff; color: #1b2624; border-radius: 14px; padding: 28px; box-shadow: 0 16px 40px rgba(59,42,102,.14); border: 1px solid #e2d9f3">
+<div id="formView">
+<form id="leadForm" name="enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="enquiry">
+<input type="hidden" name="subject" value="" data-remove-prefix>
+<p hidden><label>Leave this empty: <input name="bot-field"></label></p>
+<h2 style="font-family: 'Source Serif 4', Georgia, serif; font-size: 26px; line-height: 1.2; margin: 0 0 6px; color: #2a1d4a">Book your first conversation</h2>
+<p style="margin: 0 0 20px; color: #565070; font-size: 15px">Four quick questions. Your first conversation is free, with no obligation.</p>
+<div style="margin-bottom: 14px"><label for="d-name" style="display: block; font-weight: 600; font-size: 15px; margin-bottom: 6px">Your name</label><input id="d-name" name="name" required autocomplete="name" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 12px; border: 1.5px solid #b3a6d1; border-radius: 8px"></div>
+<div style="margin-bottom: 14px"><label for="d-email" style="display: block; font-weight: 600; font-size: 15px; margin-bottom: 6px">Email</label><input id="d-email" name="email" type="email" required autocomplete="email" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 12px; border: 1.5px solid #b3a6d1; border-radius: 8px"></div>
+<div style="margin-bottom: 14px"><label for="d-phone" style="display: block; font-weight: 600; font-size: 15px; margin-bottom: 6px">Phone</label><input id="d-phone" name="phone" type="tel" required autocomplete="tel" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 12px; border: 1.5px solid #b3a6d1; border-radius: 8px"></div>
+<div style="margin-bottom: 16px"><label for="d-topic" style="display: block; font-weight: 600; font-size: 15px; margin-bottom: 6px">What would you like help with?</label>
+<select id="d-topic" name="topic" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 12px; border: 1.5px solid #b3a6d1; border-radius: 8px; background: #ffffff">
+<option value="">Please choose</option>
+<option>Retirement planning</option>
+<option>Investments</option>
+<option>Pensions advice</option>
+<option>Inheritance tax planning</option>
+<option>Mortgages</option>
+<option>Protection insurance</option>
+<option>Health insurance</option>
+<option>Estate planning and passing on wealth</option>
+<option>I'm not sure yet</option>
+</select></div>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: #3d3657; margin-bottom: 18px"><input type="checkbox" name="consent" value="Yes" required style="width: 22px; height: 22px; flex: 0 0 22px; margin: 2px 0 0; accent-color: #5b3fa0"><span>I agree that Daya Investments may contact me by phone or email about my enquiry. Read our <a href="#">privacy policy</a>.</span></label>
+<button type="submit" style="width: 100%; min-height: 52px; border: 0; border-radius: 8px; background: #5b3fa0; color: #ffffff; font: inherit; font-weight: 700; font-size: 17px; cursor: pointer">Request a call back</button>
+<p style="margin: 16px 0 6px; font-weight: 700; font-size: 14px; color: #2a1d4a">What happens next</p>
+<ol style="margin: 0; padding-left: 20px; font-size: 14px; color: #565070">
+<li>An adviser contacts you to arrange a time to talk, including weekends and bank holidays.</li>
+<li>You talk through your goals together.</li>
+<li>We explain any recommendation, and its cost, before you decide.</li>
+</ol>
+<p style="margin: 16px 0 0; padding-top: 14px; border-top: 1px solid #e2d9f3; font-size: 13px; color: #565070">Daya Investments is authorised and regulated by the Financial Conduct Authority. Firm Reference Number 12345.</p>
+</form>
+</div>
+<div id="thanksView" hidden>
+<div style="text-align: center; padding: 24px 0">
+<svg width="56" height="56" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#ece5f9"></circle><path d="M7 12.5l3.2 3L17 9" fill="none" stroke="#5b3fa0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<h2 style="font-family: 'Source Serif 4', Georgia, serif; font-size: 26px; margin: 10px 0 8px; color: #2a1d4a">Thank you</h2>
+<p style="color: #565070; margin: 0 0 8px">An adviser will contact you to arrange a time to talk.</p>
+<p style="color: #565070; margin: 0; font-size: 14px">Questions in the meantime? Call +44 783412345.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="services" class="sec" style="background: #f6f2fd; padding: 80px 0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px">
+<p style="margin: 0 0 8px; color: #5b3fa0; font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase">How we help</p>
+<h2 style="font-family: 'Source Serif 4', Georgia, serif; font-size: clamp(30px, 3.4vw, 40px); line-height: 1.15; margin: 0 0 12px; color: #2a1d4a">Advice for the moments that matter</h2>
+<p style="margin: 0 0 36px; color: #565070; font-size: 18px; max-width: 680px">Choose what you'd like help with. We'll recommend products from across the whole market, not from a single provider.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px">
+
+<article style="background: #ffffff; border: 1px solid #e2d9f3; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#5b3fa0" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 18h18"></path><path d="M6 18a6 6 0 0 1 12 0"></path><path d="M12 6V4M5.6 8.6 4.2 7.2M18.4 8.6l1.4-1.4"></path></svg>
+<h3 style="font-family: 'Source Serif 4', Georgia, serif; font-size: 21px; margin: 0; color: #2a1d4a">Retirement planning</h3>
+<p style="margin: 0; color: #565070; flex: 1">Work out when you can retire and how to fund the life you want afterwards.</p>
+<a href="#" style="font-weight: 700; text-decoration: none">Plan your retirement →</a>
+</article>
+
+<article style="background: #ffffff; border: 1px solid #e2d9f3; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#5b3fa0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"></path><path d="M5 16l4-5 4 3 6-8"></path><path d="M15 6h4v4"></path></svg>
+<h3 style="font-family: 'Source Serif 4', Georgia, serif; font-size: 21px; margin: 0; color: #2a1d4a">Investments</h3>
+<p style="margin: 0; color: #565070; flex: 1">An investment plan that matches your goals, timescale and attitude to risk.</p>
+<a href="#" style="font-weight: 700; text-decoration: none">Learn about investing →</a>
+</article>
+
+<article style="background: #ffffff; border: 1px solid #e2d9f3; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#5b3fa0" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.5"></ellipse><path d="M5 6v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"></path><path d="M5 12v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"></path></svg>
+<h3 style="font-family: 'Source Serif 4', Georgia, serif; font-size: 21px; margin: 0; color: #2a1d4a">Pensions advice</h3>
+<p style="margin: 0; color: #565070; flex: 1">Understand your pensions, bring them together if it suits you, and choose how to take them.</p>
+<a href="#" style="font-weight: 700; text-decoration: none">Get pensions advice →</a>
+</article>
+
+<article style="background: #ffffff; border: 1px solid #e2d9f3; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#5b3fa0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"></path><path d="M15 3v4h4"></path><path d="M13.5 11.5a2 2 0 0 0-3.5 1.3V17h4M9 14.5h3.5"></path></svg>
+<h3 style="font-family: 'Source Serif 4', Georgia, serif; font-size: 21px; margin: 0; color: #2a1d4a">Inheritance tax planning</h3>
+<p style="margin: 0; color: #565070; flex: 1">Understand what inheritance tax your estate could face, and your options.</p>
+<a href="#" style="font-weight: 700; text-decoration: none">Plan for inheritance tax →</a>
+</article>
+
+<article style="background: #ffffff; border: 1px solid #e2d9f3; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#5b3fa0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-5h4v5"></path></svg>
+<h3 style="font-family: 'Source Serif 4', Georgia, serif; font-size: 21px; margin: 0; color: #2a1d4a">Mortgages</h3>
+<p style="margin: 0; color: #565070; flex: 1">Help finding a mortgage for your first home, next move or remortgage.</p>
+<p style="margin: 0; font-size: 13px; color: #565070; background: #f6f2fd; padding: 8px 10px; border-radius: 6px">Your home may be repossessed if you do not keep up repayments on your mortgage.</p>
+<a href="#" style="font-weight: 700; text-decoration: none">Find out about mortgages →</a>
+</article>
+
+<article style="background: #ffffff; border: 1px solid #e2d9f3; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#5b3fa0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.5-7 10-4-1.5-7-5.4-7-10V6z"></path><path d="M9 12l2 2 4-4"></path></svg>
+<h3 style="font-family: 'Source Serif 4', Georgia, serif; font-size: 21px; margin: 0; color: #2a1d4a">Protection insurance</h3>
+<p style="margin: 0; color: #565070; flex: 1">Cover that helps protect you and your family if you fall ill, can't work or die.</p>
+<a href="#" style="font-weight: 700; text-decoration: none">Protect your family →</a>
+</article>
+
+<article style="background: #ffffff; border: 1px solid #e2d9f3; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#5b3fa0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path><path d="M7.5 11.5h2.5l1-2 2 4 1-2h2.5"></path></svg>
+<h3 style="font-family: 'Source Serif 4', Georgia, serif; font-size: 21px; margin: 0; color: #2a1d4a">Health insurance</h3>
+<p style="margin: 0; color: #565070; flex: 1">Compare private health insurance options for you, your family or your business.</p>
+<a href="#" style="font-weight: 700; text-decoration: none">Explore health insurance →</a>
+</article>
+
+<article style="background: #ffffff; border: 1px solid #e2d9f3; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#5b3fa0" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="5" r="2.2"></circle><circle cx="6" cy="18" r="2.2"></circle><circle cx="18" cy="18" r="2.2"></circle><path d="M12 7.2V12M12 12l-5 4M12 12l5 4"></path></svg>
+<h3 style="font-family: 'Source Serif 4', Georgia, serif; font-size: 21px; margin: 0; color: #2a1d4a">Estate planning and passing on wealth</h3>
+<p style="margin: 0; color: #565070; flex: 1">Plan how your wealth passes to the people and causes you care about.</p>
+<a href="#" style="font-weight: 700; text-decoration: none">Plan for the next generation →</a>
+</article>
+</div>
+<p style="margin: 24px 0 0; font-size: 14px; color: #565070">Some forms of tax and estate planning are not regulated by the Financial Conduct Authority.</p>
+</div>
+</section>
+
+<section id="how" class="sec" style="padding: 80px 0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px">
+<div style="text-align: center; max-width: 680px; margin: 0 auto 40px">
+<p style="margin: 0 0 8px; color: #5b3fa0; font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase">How it works</p>
+<h2 style="font-family: 'Source Serif 4', Georgia, serif; font-size: clamp(30px, 3.4vw, 40px); line-height: 1.15; margin: 0 0 12px; color: #2a1d4a">Clear steps, no surprises</h2>
+<p style="margin: 0; color: #565070; font-size: 18px">You decide at every step whether to go further.</p>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<li style="border: 1px solid #e2d9f3; border-radius: 12px; padding: 28px"><div style="width: 44px; height: 44px; border-radius: 50%; background: #2a1d4a; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; margin-bottom: 14px">1</div><h3 style="font-family: 'Source Serif 4', Georgia, serif; font-size: 21px; margin: 0 0 6px; color: #2a1d4a">Get in touch</h3><p style="margin: 0; color: #565070">Fill in the short form or call us. We'll arrange a time that suits you, including weekends and bank holidays.</p></li>
+<li style="border: 1px solid #e2d9f3; border-radius: 12px; padding: 28px"><div style="width: 44px; height: 44px; border-radius: 50%; background: #2a1d4a; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; margin-bottom: 14px">2</div><h3 style="font-family: 'Source Serif 4', Georgia, serif; font-size: 21px; margin: 0 0 6px; color: #2a1d4a">Talk to an adviser</h3><p style="margin: 0; color: #565070">We get to know your goals, your situation and how you feel about risk. We can meet in person, or online on Microsoft Teams or Zoom, whichever you prefer.</p></li>
+<li style="border: 1px solid #e2d9f3; border-radius: 12px; padding: 28px"><div style="width: 44px; height: 44px; border-radius: 50%; background: #2a1d4a; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; margin-bottom: 14px">3</div><h3 style="font-family: 'Source Serif 4', Georgia, serif; font-size: 21px; margin: 0 0 6px; color: #2a1d4a">Get your recommendations</h3><p style="margin: 0; color: #565070">We explain what we recommend and what it costs, in writing, before you decide.</p></li>
+<li style="border: 1px solid #e2d9f3; border-radius: 12px; padding: 28px"><div style="width: 44px; height: 44px; border-radius: 50%; background: #2a1d4a; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; margin-bottom: 14px">4</div><h3 style="font-family: 'Source Serif 4', Georgia, serif; font-size: 21px; margin: 0 0 6px; color: #2a1d4a">Stay on track</h3><p style="margin: 0; color: #565070">If you choose ongoing advice, we review your plan with you every three months, and whenever your life changes.</p></li>
+</ol>
+<div style="text-align: center; margin-top: 36px"><a href="#contact" style="display: inline-block; background: #5b3fa0; color: #ffffff; text-decoration: none; font-weight: 700; padding: 15px 26px; border-radius: 8px">Book your free first conversation</a></div>
+</div>
+</section>
+
+<section id="about" class="sec" style="background: #f6f2fd; padding: 80px 0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 460px; min-width: 0">
+<p style="margin: 0 0 8px; color: #5b3fa0; font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase">About us</p>
+<h2 style="font-family: 'Source Serif 4', Georgia, serif; font-size: clamp(30px, 3.4vw, 40px); line-height: 1.15; margin: 0 0 16px; color: #2a1d4a">Why people choose Daya Investments</h2>
+<ul style="list-style: none; margin: 0 0 28px; padding: 0; display: flex; flex-direction: column; gap: 18px">
+<li><strong style="color: #2a1d4a">The whole market, not one provider.</strong><br><span style="color: #565070">We aren't tied to any product provider, so we can look across the market for what suits you.</span></li>
+<li><strong style="color: #2a1d4a">Regulated by the FCA.</strong><br><span style="color: #565070">We are authorised and regulated by the Financial Conduct Authority (Firm Reference Number 12345).</span></li>
+<li><strong style="color: #2a1d4a">Everything in one place.</strong><br><span style="color: #565070">From pensions and investments to mortgages and insurance, one team can look at your whole picture.</span></li>
+<li><strong style="color: #2a1d4a">Clear about costs.</strong><br><span style="color: #565070">We explain our charges at the start, before you commit to anything.</span></li>
+</ul>
+</div>
+<div style="flex: 1 1 420px; min-width: 0">
+<h3 style="font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; margin: 0 0 16px; color: #2a1d4a">Meet your advisers</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px">
+<div style="background: #ffffff; border: 1px solid #e2d9f3; border-radius: 12px; padding: 16px"><div role="img" aria-label="Portrait placeholder for Lemon Bloggs" style="aspect-ratio: 1; border-radius: 8px; background: #ece5f9; margin-bottom: 12px; overflow: hidden; display: flex; align-items: flex-end; justify-content: center"><svg viewBox="0 0 200 200" width="100%" height="100%" aria-hidden="true"><circle cx="100" cy="82" r="38" fill="#cbb8f2"></circle><path d="M30 200c4-48 34-74 70-74s66 26 70 74z" fill="#a893dc"></path><text x="100" y="94" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="34" font-weight="700" fill="#3b2a66">LB</text></svg></div><div style="font-weight: 700; color: #2a1d4a">Lemon Bloggs</div><div style="font-size: 14px; color: #565070">Managing Director<br>Certified Wealth Planner</div></div>
+<div style="background: #ffffff; border: 1px solid #e2d9f3; border-radius: 12px; padding: 16px"><div role="img" aria-label="Portrait placeholder for Orange Bloggs" style="aspect-ratio: 1; border-radius: 8px; background: #ece5f9; margin-bottom: 12px; overflow: hidden; display: flex; align-items: flex-end; justify-content: center"><svg viewBox="0 0 200 200" width="100%" height="100%" aria-hidden="true"><circle cx="100" cy="82" r="38" fill="#cbb8f2"></circle><path d="M30 200c4-48 34-74 70-74s66 26 70 74z" fill="#a893dc"></path><text x="100" y="94" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="34" font-weight="700" fill="#3b2a66">OB</text></svg></div><div style="font-weight: 700; color: #2a1d4a">Orange Bloggs</div><div style="font-size: 14px; color: #565070">Managing Director<br>Certified Wealth Planner</div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="simulator" class="sec" style="background: #f6f2fd; padding: 80px 0">
+<div style="max-width: 820px; margin: 0 auto; padding: 0 24px">
+<p style="margin: 0 0 8px; color: #5b3fa0; font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase">Retirement simulator</p>
+<h2 style="font-family: 'Source Serif 4', Georgia, serif; font-size: clamp(30px, 3.4vw, 40px); line-height: 1.15; margin: 0 0 12px; color: #2a1d4a">How long could your savings last?</h2>
+<p style="margin: 0 0 20px; color: #565070; font-size: 18px">Answer ten quick questions in this guided chat. We'll run 5,000 simulations of possible investment returns to show how long your money might last after you retire.</p>
+<div class="sim-note"><strong>Please note:</strong> this is a high-level guide and simulator only. It is not financial advice and does not take account of your full circumstances. Your answers stay on your device and are not sent to us. For personal advice, <a href="#contact">book your free first conversation</a>.</div>
+<div class="sim-box">
+<div class="sim-head"><span class="sim-dot" aria-hidden="true"></span><span><strong>Daya retirement guide</strong><br><small>An automated assistant, not a person</small></span><button type="button" class="sim-restart" id="simRestart">Start again</button></div>
+<div class="sim-log" id="simLog" role="log" aria-live="polite" aria-label="Retirement simulator conversation"></div>
+<div class="sim-quick" id="simQuick"></div>
+<form class="sim-input" id="simForm" autocomplete="off">
+<label for="simText" class="sr-only">Your answer</label>
+<input id="simText" type="text" inputmode="decimal" placeholder="Type your answer">
+<button type="submit">Send</button>
+</form>
+</div>
+</div>
+</section>
+
+<section id="faq" class="sec" style="padding: 80px 0">
+<div style="max-width: 820px; margin: 0 auto; padding: 0 24px">
+<h2 style="font-family: 'Source Serif 4', Georgia, serif; font-size: clamp(30px, 3.4vw, 40px); line-height: 1.15; margin: 0 0 28px; color: #2a1d4a; text-align: center">Common questions</h2>
+<details open style="border: 1px solid #e2d9f3; border-radius: 10px; margin-bottom: 12px"><summary style="padding: 18px 22px; font-weight: 700; color: #2a1d4a">Do you recommend products from one company?</summary><p style="margin: 0; padding: 0 22px 18px; color: #565070">No. We recommend products from across the whole market, so we can look for what suits your needs.</p></details>
+<details style="border: 1px solid #e2d9f3; border-radius: 10px; margin-bottom: 12px"><summary style="padding: 18px 22px; font-weight: 700; color: #2a1d4a">How much does advice cost?</summary><p style="margin: 0; padding: 0 22px 18px; color: #565070">It depends on the help you need. Your first conversation with us is free. If you then want advice, we'll explain our charges clearly before you commit to anything.</p></details>
+<details style="border: 1px solid #e2d9f3; border-radius: 10px; margin-bottom: 12px"><summary style="padding: 18px 22px; font-weight: 700; color: #2a1d4a">Are you regulated?</summary><p style="margin: 0; padding: 0 22px 18px; color: #565070">Yes. Daya Investments is authorised and regulated by the Financial Conduct Authority. Our Firm Reference Number is 12345. You can check this on the FCA's online register.</p></details>
+<details style="border: 1px solid #e2d9f3; border-radius: 10px; margin-bottom: 12px"><summary style="padding: 18px 22px; font-weight: 700; color: #2a1d4a">What if I'm unhappy with your service?</summary><p style="margin: 0; padding: 0 22px 18px; color: #565070">Please tell us, and we'll follow our complaints process. If we can't resolve your complaint, you may be able to refer it to the Financial Ombudsman Service, a free and independent service.</p></details>
+<details style="border: 1px solid #e2d9f3; border-radius: 10px; margin-bottom: 12px"><summary style="padding: 18px 22px; font-weight: 700; color: #2a1d4a">Is my money protected?</summary><p style="margin: 0; padding: 0 22px 18px; color: #565070">You may be entitled to compensation from the Financial Services Compensation Scheme (FSCS) if we cannot meet our obligations. This depends on the type of business and the circumstances of the claim.</p></details>
+</div>
+</section>
+
+<section style="background: #3b2a66; color: #ffffff; padding: 72px 0; text-align: center">
+<div style="max-width: 760px; margin: 0 auto; padding: 0 24px">
+<h2 style="font-family: 'Source Serif 4', Georgia, serif; font-size: clamp(30px, 3.4vw, 40px); line-height: 1.15; margin: 0 0 12px; color: #ffffff">Ready to talk about your plans?</h2>
+<p style="margin: 0 0 28px; color: #e6def7; font-size: 18px">Your first conversation with an adviser is free, with no obligation. We can talk on weekends and bank holidays too.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center">
+<a href="#contact" style="background: #cbb8f2; color: #2a1d4a; text-decoration: none; font-weight: 700; padding: 15px 26px; border-radius: 8px">Book your free first conversation</a>
+<a href="tel:+44783412345" style="color: #ffffff; text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 8px; border: 2px solid #a893dc">Call +44 783412345</a>
+</div>
+</div>
+</section>
+
+<footer class="foot" style="background: #241a3d; color: #d3cae8; font-size: 14px; padding: 56px 0 40px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 40px">
+<div style="flex: 1 1 260px; min-width: 0">
+<div style="font-family: 'Source Serif 4', Georgia, serif; font-size: 20px; font-weight: 700; color: #ffffff; margin-bottom: 10px">Daya Investments</div>
+<p style="margin: 0 0 10px">30 Battalion Drive, Northampton, NN4 8RB</p>
+<p style="margin: 0 0 10px">Phone: +44 783412345<br>Email: <a href="mailto:mimiofsevenoaks@gmail.com" style="color: #ece5f9">mimiofsevenoaks@gmail.com</a></p>
+<nav aria-label="Legal" style="display: flex; flex-direction: column; gap: 6px; margin-top: 16px">
+<a href="#" style="color: #ece5f9">Privacy policy</a>
+<a href="#" style="color: #ece5f9">Cookie policy</a>
+<a href="#" style="color: #ece5f9">Complaints procedure</a>
+<a href="#" style="color: #ece5f9">Accessibility</a>
+</nav>
+</div>
+<div style="flex: 2 1 520px; min-width: 0">
+<p style="margin: 0 0 12px">The value of investments, and any income from them, can go down as well as up. You may get back less than you invested. Past performance is not a reliable indicator of future results.</p>
+<p style="margin: 0 0 12px">Your home may be repossessed if you do not keep up repayments on your mortgage.</p>
+<p style="margin: 0 0 12px">Tax treatment depends on your individual circumstances and may change in the future. Some forms of tax and estate planning are not regulated by the Financial Conduct Authority.</p>
+<p style="margin: 0 0 12px">Daya Investments Limited is authorised and regulated by the Financial Conduct Authority. Firm Reference Number 12345. Registered in England and Wales, company number 78396. Registered office: 30 Battalion Drive, Northampton, NN4 8RB. Registered with the Information Commissioner's Office, registration number 255255.</p>
+<p style="margin: 0 0 12px">If you're unhappy with our service, please contact us at <a href="mailto:mimiofsevenoaks@gmail.com" style="color: #ece5f9">mimiofsevenoaks@gmail.com</a>. If we can't resolve your complaint, you may be able to refer it to the Financial Ombudsman Service: <a href="https://www.financial-ombudsman.org.uk" style="color: #ece5f9">www.financial-ombudsman.org.uk</a>.</p>
+<p style="margin: 0 0 12px">You may be entitled to compensation from the Financial Services Compensation Scheme (FSCS) if we cannot meet our obligations. This depends on the type of business and the circumstances of the claim. Find out more at <a href="https://www.fscs.org.uk" style="color: #ece5f9">www.fscs.org.uk</a>.</p>
+<p style="margin: 0">Approved by Joe Bloggs on 1 November 2026. © 2026 Daya Investments Limited. All rights reserved.</p>
+</div>
+</div>
+</footer>
+<div class="mbar" aria-label="Quick actions">
+<a href="tel:+44783412345" style="flex: 1; display: flex; align-items: center; justify-content: center; min-height: 48px; border: 2px solid #5b3fa0; border-radius: 8px; color: #3b2a66; font-weight: 700; text-decoration: none">Call us</a>
+<a href="#contact" style="flex: 1.5; display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 8px; background: #5b3fa0; color: #ffffff; font-weight: 700; text-decoration: none">Book free call</a>
+</div>
+</div>
+<script>
+  // Sends the enquiry to Netlify Forms, then shows the thank-you message.
+  var form = document.getElementById('leadForm');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var btn = form.querySelector('button[type=submit]');
+    btn.disabled = true; btn.textContent = 'Sending...';
+    // Email subject: "<name>+<topic>", with "Investments" if no topic was chosen.
+    var topicField = form.elements.topic;
+    if (!topicField.value) topicField.value = 'Investments';
+    form.elements.subject.value = form.elements.name.value.trim() + '+' + topicField.value;
+    fetch('/', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+      body: new URLSearchParams(new FormData(form)).toString()
+    }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      document.getElementById('formView').hidden = true;
+      document.getElementById('thanksView').hidden = false;
+      document.getElementById('contact').scrollIntoView({behavior: 'smooth', block: 'start'});
+    }).catch(function () {
+      btn.disabled = false; btn.textContent = 'Request a call back';
+      alert('Sorry, your enquiry could not be sent. Please try again or call us on +44 783412345.');
+    });
+  });
+</script>
+<script>
+/* Daya retirement simulator: guided chat + Monte Carlo simulation.
+   Runs entirely in the visitor's browser; nothing is sent or stored. */
+(function () {
+  var RUNS = 5000;          // number of simulations
+  var RETURN_SD = 0.02;     // investment return uncertainty: +/- 2 percentage points (1 standard deviation)
+  var MAX_YEARS = 33;       // years simulated after retirement
+  var MAX_AGE = 100;        // simulation stops at this age if reached sooner
+
+  var log = document.getElementById('simLog');
+  var form = document.getElementById('simForm');
+  var input = document.getElementById('simText');
+  var quick = document.getElementById('simQuick');
+  var restartBtn = document.getElementById('simRestart');
+  if (!log) return;
+
+  var gbp = function (n) { return '£' + Math.round(n).toLocaleString('en-GB'); };
+  var pct = function (n) { return (Math.round(n * 1000) / 10).toLocaleString('en-GB') + '%'; };
+
+  var questions = [
+    { key: 'age', type: 'int', min: 18, max: 85,
+      ask: function () { return 'How old are you now?'; } },
+    { key: 'retireAge', type: 'int', min: 18, max: 90,
+      ask: function () { return 'At what age would you like to retire?'; },
+      check: function (v, a) { return v < a.age ? 'Your retirement age needs to be the same as or later than your age now (' + a.age + ').' : ''; } },
+    { key: 'income', type: 'money', min: 0, max: 10000000,
+      ask: function () { return 'What is your annual income before tax, in £?'; } },
+    { key: 'incomeGrowth', type: 'pct', min: -10, max: 20,
+      ask: function () { return 'By what percentage do you expect your income to rise each year?'; }, hint: 'For example, 3 for 3%.' },
+    { key: 'inflation', type: 'pct', min: 0, max: 20,
+      ask: function () { return 'What yearly inflation rate should we assume, in %?'; }, hint: 'For example, 2.5 for 2.5%.' },
+    { key: 'balance', type: 'money', min: 0, max: 100000000,
+      ask: function () { return 'How much do you have in retirement savings today, in £?'; }, hint: 'Include pensions and investments you plan to use in retirement.' },
+    { key: 'saving', type: 'money', min: 0, max: 10000000,
+      ask: function () { return 'How much do you save towards retirement each year, in £?'; }, hint: 'Include any employer pension contributions.' },
+    { key: 'savingGrowth', type: 'pct', min: -10, max: 20,
+      ask: function () { return 'By what percentage will your yearly saving rise each year?'; } },
+    { key: 'returnRate', type: 'pct', min: -10, max: 20,
+      ask: function () { return 'What yearly investment return do you expect, in %?'; }, hint: 'The simulator will vary this by about 2 percentage points each year, up and down.' },
+    { key: 'spend', type: 'money', min: 0, max: 10000000,
+      ask: function (a) { return 'How much yearly income would you like in retirement, in today\'s money (£)?'; },
+      hint: function (a) { return 'For reference, your income today is ' + gbp(a.income) + ' a year. We\'ll raise this amount with inflation each year.'; } }
+  ];
+
+  var answers = {}, step = 0, busy = false;
+
+  function add(cls, html) {
+    var d = document.createElement('div');
+    d.className = 'sim-msg ' + cls;
+    d.innerHTML = html;
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+    return d;
+  }
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function setQuick(buttons) {
+    quick.innerHTML = '';
+    buttons.forEach(function (b) {
+      var el = document.createElement('button');
+      el.type = 'button'; el.textContent = b.label;
+      if (b.primary) el.className = 'primary';
+      el.addEventListener('click', b.go);
+      quick.appendChild(el);
+    });
+  }
+  function setInput(on) { input.disabled = !on; form.querySelector('button').disabled = !on; if (on) input.focus({preventScroll: true}); }
+
+  function parse(q, raw) {
+    var t = String(raw).trim().toLowerCase().replace(/[£,%\s]/g, '');
+    var mult = 1;
+    if (q.type === 'money') {
+      if (/k$/.test(t)) { mult = 1e3; t = t.slice(0, -1); }
+      else if (/m$/.test(t)) { mult = 1e6; t = t.slice(0, -1); }
+    }
+    if (!/^-?\d*\.?\d+$/.test(t)) return { err: 'Please enter a number' + (q.type === 'money' ? ', for example 25000 or 25k.' : q.type === 'pct' ? ', for example 3 or 2.5.' : ', for example 45.') };
+    var v = parseFloat(t) * mult;
+    if (q.type === 'int' && Math.round(v) !== v) return { err: 'Please enter a whole number of years.' };
+    if (v < q.min || v > q.max) return { err: 'Please enter a number between ' + q.min.toLocaleString('en-GB') + ' and ' + q.max.toLocaleString('en-GB') + '.' };
+    return { v: v };
+  }
+  function show(q, v) { return q.type === 'money' ? gbp(v) : q.type === 'pct' ? v + '%' : String(v); }
+
+  function ask() {
+    var q = questions[step];
+    var h = typeof q.hint === 'function' ? q.hint(answers) : q.hint;
+    add('sim-bot', esc(q.ask(answers)) + (h ? '<small>' + esc(h) + '</small>' : ''));
+    setQuick(step > 0 ? [{ label: 'Go back', go: back }] : []);
+    setInput(true);
+  }
+  function back() {
+    if (busy || step === 0) return;
+    step -= 1; delete answers[questions[step].key];
+    add('sim-bot', 'No problem, let\'s change that answer.');
+    ask();
+  }
+
+  function start() {
+    log.innerHTML = ''; answers = {}; step = 0;
+    add('sim-bot', 'Hello. I\'ll ask ten quick questions, then simulate how long your retirement savings might last, for up to ' + MAX_YEARS + ' years after you retire.<small>This is a guide only, not financial advice. Your answers stay on your device.</small>');
+    ask();
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy || step >= questions.length) return;
+    var raw = input.value; if (!raw.trim()) return;
+    var q = questions[step];
+    add('sim-user', esc(raw));
+    input.value = '';
+    var r = parse(q, raw);
+    var extra = r.err ? '' : (q.check ? q.check(r.v, answers) : '');
+    if (r.err || extra) { add('sim-err', esc(r.err || extra)); return; }
+    answers[q.key] = r.v;
+    step += 1;
+    if (step < questions.length) ask(); else summary();
+  });
+
+  function summary() {
+    setInput(false);
+    var rows = questions.map(function (q) { return '<li>' + esc(q.ask(answers).replace(/\?$/, '')) + ': <strong>' + show(q, answers[q.key]) + '</strong></li>'; }).join('');
+    add('sim-bot', 'Thanks. Here are your answers:<ul style="margin:6px 0 0;padding-left:18px">' + rows + '</ul>');
+    setQuick([{ label: 'Run the simulation', primary: true, go: run }, { label: 'Go back', go: back }]);
+  }
+
+  function normal() { // standard normal random number (Box-Muller)
+    var u = 0, v = 0; while (u === 0) u = Math.random(); while (v === 0) v = Math.random();
+    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+  }
+  function quantile(sorted, p) { var i = (sorted.length - 1) * p, lo = Math.floor(i), hi = Math.ceil(i); return sorted[lo] + (sorted[hi] - sorted[lo]) * (i - lo); }
+
+  function simulate(a) {
+    var N = a.retireAge - a.age;                       // years until retirement
+    var H = Math.min(MAX_YEARS, MAX_AGE - a.retireAge); // years simulated after retirement
+    var mu = a.returnRate / 100, inf = a.inflation / 100, sg = a.savingGrowth / 100;
+    var T = N + H;
+    var paths = []; for (var t = 0; t <= T; t++) paths.push(new Float64Array(RUNS));
+    var lasted = new Float64Array(RUNS), potAtRet = new Float64Array(RUNS);
+    for (var k = 0; k < RUNS; k++) {
+      var bal = a.balance, c = a.saving; paths[0][k] = bal;
+      for (var y = 0; y < N; y++) {                    // saving years
+        bal = bal * (1 + mu + RETURN_SD * normal()) + c;
+        c *= 1 + sg;
+        paths[y + 1][k] = bal / Math.pow(1 + inf, y + 1);
+      }
+      potAtRet[k] = bal / Math.pow(1 + inf, N);
+      var years = H;
+      for (var j = 0; j < H; j++) {                    // retirement years: withdraw at start of year, then invest
+        var need = a.spend * Math.pow(1 + inf, N + j);
+        if (bal < need) { years = j + (need > 0 ? bal / need : 0); bal = 0; for (var z = j; z < H; z++) paths[N + z + 1][k] = 0; break; }
+        bal = (bal - need) * (1 + mu + RETURN_SD * normal());
+        paths[N + j + 1][k] = bal / Math.pow(1 + inf, N + j + 1);
+      }
+      lasted[k] = years;
+    }
+    var sortedLast = Array.prototype.slice.call(lasted).sort(function (x, y) { return x - y; });
+    var full = 0; for (var q = 0; q < RUNS; q++) if (lasted[q] >= H) full++;
+    var bands = paths.map(function (col) { var s = Array.prototype.slice.call(col).sort(function (x, y) { return x - y; }); return [quantile(s, .1), quantile(s, .5), quantile(s, .9)]; });
+    var pot = Array.prototype.slice.call(potAtRet).sort(function (x, y) { return x - y; });
+    var incomeAtRet = a.income * Math.pow(1 + a.incomeGrowth / 100, N) / Math.pow(1 + inf, N);
+    return { N: N, H: H, full: full / RUNS, p50: quantile(sortedLast, .5), p10: quantile(sortedLast, .1), p90: quantile(sortedLast, .9),
+             pot50: quantile(pot, .5), bands: bands, incomeAtRet: incomeAtRet };
+  }
+
+  function chart(a, r) {
+    var W = 640, Hh = 260, L = 64, R = 14, Tp = 14, B = 36, n = r.bands.length - 1;
+    var max = 0; r.bands.forEach(function (b) { if (b[2] > max) max = b[2]; }); if (max <= 0) max = 1;
+    var step10 = Math.pow(10, Math.floor(Math.log10(max))); var nice = Math.ceil(max / step10) * step10;
+    var x = function (i) { return L + (W - L - R) * (n ? i / n : 0); };
+    var y = function (v) { return Tp + (Hh - Tp - B) * (1 - v / nice); };
+    var line = function (idx) { return r.bands.map(function (b, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(b[idx]).toFixed(1); }).join(' '); };
+    var band = r.bands.map(function (b, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(b[2]).toFixed(1); }).join(' ') + ' ' +
+               r.bands.slice().reverse().map(function (b, i) { return 'L' + x(n - i).toFixed(1) + ' ' + y(b[0]).toFixed(1); }).join(' ') + 'Z';
+    var grid = '', ticks = 4;
+    for (var g = 0; g <= ticks; g++) { var v = nice * g / ticks, yy = y(v);
+      grid += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '" stroke="#ece5f9"/>' +
+              '<text x="' + (L - 8) + '" y="' + (yy + 4) + '" text-anchor="end" font-size="11" fill="#565070">' + (v >= 1e6 ? '£' + (v / 1e6).toLocaleString('en-GB') + 'm' : '£' + Math.round(v / 1e3).toLocaleString('en-GB') + 'k') + '</text>'; }
+    var ages = '', every = n > 40 ? 10 : 5;
+    for (var i = 0; i <= n; i++) { var ag = a.age + i; if (ag % every === 0 || i === 0) ages += '<text x="' + x(i) + '" y="' + (Hh - 14) + '" text-anchor="middle" font-size="11" fill="#565070">' + ag + '</text>'; }
+    var rx = x(r.N);
+    return '<svg class="sim-chart" viewBox="0 0 ' + W + ' ' + Hh + '" role="img" aria-label="Chart of projected savings by age, in today\'s money, showing the middle result and the range between poor and good returns">' +
+      grid + '<path d="' + band + '" fill="#cbb8f2" opacity=".45"/>' +
+      '<path d="' + line(1) + '" fill="none" stroke="#5b3fa0" stroke-width="2.5"/>' +
+      '<line x1="' + rx + '" x2="' + rx + '" y1="' + Tp + '" y2="' + (Hh - B) + '" stroke="#3b2a66" stroke-dasharray="4 4"/>' +
+      '<text x="' + (rx + 6) + '" y="' + (Tp + 12) + '" font-size="11" fill="#3b2a66">Retire at ' + a.retireAge + '</text>' +
+      ages + '<text x="' + ((L + W - R) / 2) + '" y="' + (Hh - 2) + '" text-anchor="middle" font-size="11" fill="#565070">Age</text></svg>';
+  }
+
+  function yearsText(v, H) { return v >= H ? 'All ' + H + ' years' : (Math.floor(v) + ' years'); }
+
+  function run() {
+    if (busy) return; busy = true; setQuick([]);
+    var wait = add('sim-bot', 'Running 5,000 simulations…');
+    setTimeout(function () {
+      var a = answers, r = simulate(a);
+      wait.remove();
+      if (r.H <= 0) { add('sim-bot', 'The simulator stops at age ' + MAX_AGE + ', so there are no retirement years to simulate. Try an earlier retirement age.'); busy = false; endButtons(); return; }
+      var ageOut = function (v) { return v >= r.H ? a.retireAge + r.H + '+' : String(Math.floor(a.retireAge + v)); };
+      var share = r.incomeAtRet > 0 ? ' That\'s about ' + Math.round(a.spend / r.incomeAtRet * 100) + '% of your projected income just before retirement.' : '';
+      var html = '<h3>Your results</h3>' +
+        '<p style="margin:0 0 6px">You plan to retire at ' + a.retireAge + ' and spend ' + gbp(a.spend) + ' a year in today\'s money.' + share + ' We simulated ' + r.H + ' years of retirement, to age ' + (a.retireAge + r.H) + '.</p>' +
+        '<div class="sim-stats">' +
+          '<div class="sim-stat"><b>' + gbp(r.pot50) + '</b><span>Typical savings when you retire, in today\'s money</span></div>' +
+          '<div class="sim-stat"><b>' + yearsText(r.p50, r.H) + '</b><span>Typical result: money lasts to age ' + ageOut(r.p50) + '</span></div>' +
+          '<div class="sim-stat"><b>' + yearsText(r.p10, r.H) + '</b><span>Poor returns (1 in 10): money lasts to age ' + ageOut(r.p10) + '</span></div>' +
+          '<div class="sim-stat"><b>' + Math.round(r.full * 100) + '%</b><span>Chance your money lasts all ' + r.H + ' years</span></div>' +
+        '</div>' + chart(a, r) +
+        '<div class="sim-key"><span><i style="background:#5b3fa0"></i>Typical result</span><span><i style="background:#cbb8f2"></i>Range from poor to good returns (1 in 10 either side)</span></div>' +
+        '<p class="sim-small" style="margin:10px 0 0">Figures are in today\'s money. Returns are assumed to vary by about 2 percentage points a year around your expected return. This guide does not include the State Pension, tax, charges, or any other income, and results change slightly each time you run it. It is not financial advice.</p>';
+      var m = add('sim-bot sim-result', html);
+      add('sim-bot', 'Would you like to talk this through with one of our advisers? Your first conversation is free.');
+      busy = false; endButtons();
+      m.scrollIntoView({ block: 'nearest' });
+    }, 50);
+  }
+  function endButtons() {
+    setQuick([
+      { label: 'Book a free conversation', primary: true, go: function () { document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); } },
+      { label: 'Go back', go: function () { step = questions.length; back(); } },
+      { label: 'Start again', go: start }
+    ]);
+  }
+
+  restartBtn.addEventListener('click', function () { if (!busy) start(); });
+  start();
+  // Do not steal focus on page load
+  input.blur();
+})();
+</script>
+</body>
+</html>
