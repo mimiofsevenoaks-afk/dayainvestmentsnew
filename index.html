@@ -112,7 +112,7 @@ summary::-webkit-details-marker{display:none}
 <h1 style="font-family: 'Source Serif 4', Georgia, serif; font-size: clamp(36px, 5vw, 56px); line-height: 1.1; margin: 0 0 20px; color: #2a1d4a">Wealth Planning at every stage of life</h1>
 <p style="font-size: 19px; color: #4b4366; margin: 0 0 28px; max-width: 560px">From retirement and pensions to protecting your family and passing on your wealth, we get to know you first, then search the whole market for the right solutions.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px">
-<a href="#contact" style="background: #5b3fa0; color: #ffffff; text-decoration: none; font-weight: 700; padding: 15px 26px; border-radius: 8px">Book your free first conversation</a>
+<a href="/money-snapshot" style="background: #5b3fa0; color: #ffffff; text-decoration: none; font-weight: 700; padding: 15px 26px; border-radius: 8px; text-align: center">360 Degree Personal Money Snapshot</a>
 <a href="#simulator" style="color: #2a1d4a; text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 8px; border: 2px solid #8a73c4">Try our retirement simulator</a>
 </div>
 <div class="stats" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; border-top: 1px solid #d6cbef; padding-top: 24px; max-width: 600px">
@@ -373,14 +373,15 @@ summary::-webkit-details-marker{display:none}
     });
   });
 </script>
+<script src="/assets/js/retirement-model.js"></script>
 <script>
 /* Daya retirement simulator: guided chat + Monte Carlo simulation.
    Runs entirely in the visitor's browser; nothing is sent or stored. */
 (function () {
-  var RUNS = 5000;          // number of simulations
-  var RETURN_SD = 0.02;     // investment return uncertainty: +/- 2 percentage points (1 standard deviation)
-  var MAX_YEARS = 33;       // years simulated after retirement
-  var MAX_AGE = 100;        // simulation stops at this age if reached sooner
+  // The simulation itself lives in /assets/js/retirement-model.js (shared with the Money Snapshot).
+  if (!window.DayaRetirement) return;
+  var MAX_YEARS = window.DayaRetirement.MAX_YEARS;
+  var MAX_AGE = window.DayaRetirement.MAX_AGE;
 
   var log = document.getElementById('simLog');
   var form = document.getElementById('simForm');
@@ -497,44 +498,7 @@ summary::-webkit-details-marker{display:none}
     setQuick([{ label: 'Run the simulation', primary: true, go: run }, { label: 'Go back', go: back }]);
   }
 
-  function normal() { // standard normal random number (Box-Muller)
-    var u = 0, v = 0; while (u === 0) u = Math.random(); while (v === 0) v = Math.random();
-    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
-  }
-  function quantile(sorted, p) { var i = (sorted.length - 1) * p, lo = Math.floor(i), hi = Math.ceil(i); return sorted[lo] + (sorted[hi] - sorted[lo]) * (i - lo); }
-
-  function simulate(a) {
-    var N = a.retireAge - a.age;                       // years until retirement
-    var H = Math.min(MAX_YEARS, MAX_AGE - a.retireAge); // years simulated after retirement
-    var mu = a.returnRate / 100, inf = a.inflation / 100, sg = a.savingGrowth / 100;
-    var T = N + H;
-    var paths = []; for (var t = 0; t <= T; t++) paths.push(new Float64Array(RUNS));
-    var lasted = new Float64Array(RUNS), potAtRet = new Float64Array(RUNS);
-    for (var k = 0; k < RUNS; k++) {
-      var bal = a.balance, c = a.saving; paths[0][k] = bal;
-      for (var y = 0; y < N; y++) {                    // saving years
-        bal = bal * (1 + mu + RETURN_SD * normal()) + c;
-        c *= 1 + sg;
-        paths[y + 1][k] = bal / Math.pow(1 + inf, y + 1);
-      }
-      potAtRet[k] = bal / Math.pow(1 + inf, N);
-      var years = H;
-      for (var j = 0; j < H; j++) {                    // retirement years: withdraw at start of year, then invest
-        var need = a.spend * Math.pow(1 + inf, N + j);
-        if (bal < need) { years = j + (need > 0 ? bal / need : 0); bal = 0; for (var z = j; z < H; z++) paths[N + z + 1][k] = 0; break; }
-        bal = (bal - need) * (1 + mu + RETURN_SD * normal());
-        paths[N + j + 1][k] = bal / Math.pow(1 + inf, N + j + 1);
-      }
-      lasted[k] = years;
-    }
-    var sortedLast = Array.prototype.slice.call(lasted).sort(function (x, y) { return x - y; });
-    var full = 0; for (var q = 0; q < RUNS; q++) if (lasted[q] >= H) full++;
-    var bands = paths.map(function (col) { var s = Array.prototype.slice.call(col).sort(function (x, y) { return x - y; }); return [quantile(s, .1), quantile(s, .5), quantile(s, .9)]; });
-    var pot = Array.prototype.slice.call(potAtRet).sort(function (x, y) { return x - y; });
-    var incomeAtRet = a.income * Math.pow(1 + a.incomeGrowth / 100, N) / Math.pow(1 + inf, N);
-    return { N: N, H: H, full: full / RUNS, p50: quantile(sortedLast, .5), p10: quantile(sortedLast, .1), p90: quantile(sortedLast, .9),
-             pot50: quantile(pot, .5), bands: bands, incomeAtRet: incomeAtRet };
-  }
+  var simulate = window.DayaRetirement.simulate;
 
   function chart(a, r) {
     var W = 640, Hh = 260, L = 64, R = 14, Tp = 14, B = 36, n = r.bands.length - 1;
